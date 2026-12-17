@@ -16,13 +16,20 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* 모바일 하단 네비게이션바 잘림 방지 */
+    .lock-safe-bottom {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    .app-safe-bottom {
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
   </style>
 </head>
-<body class="flex justify-center items-start min-h-screen">
+<body class="flex justify-center items-start min-h-[100dvh]">
 
   <!-- [1] 비밀번호 잠금 화면 -->
-  <div id="lock-screen" class="w-full max-w-md min-h-screen bg-[#F4EFE6] flex flex-col items-center justify-between p-8 z-50">
-    <div class="flex flex-col items-center mt-12">
+  <div id="lock-screen" class="w-full max-w-md min-h-[100dvh] bg-[#F4EFE6] flex flex-col items-center justify-between px-8 pt-10 lock-safe-bottom z-50">
+    <div class="flex flex-col items-center mt-6">
       <div class="w-16 h-16 rounded-2xl bg-[#6B8E23] flex items-center justify-center text-white shadow-md mb-4">
         <i data-lucide="lock" class="w-8 h-8"></i>
       </div>
@@ -30,7 +37,7 @@
       <p class="text-xs text-[#8C7B65] font-medium">비밀번호 4자리를 입력해 주세요</p>
       
       <!-- 비밀번호 도트 표시 -->
-      <div class="flex gap-4 mt-8">
+      <div class="flex gap-4 mt-7">
         <div class="dot w-3.5 h-3.5 rounded-full bg-[#D4CBB8] transition-all duration-150"></div>
         <div class="dot w-3.5 h-3.5 rounded-full bg-[#D4CBB8] transition-all duration-150"></div>
         <div class="dot w-3.5 h-3.5 rounded-full bg-[#D4CBB8] transition-all duration-150"></div>
@@ -40,8 +47,8 @@
     </div>
 
     <!-- 키패드 -->
-    <div class="w-full max-w-[280px] mb-8">
-      <div class="grid grid-cols-3 gap-y-4 gap-x-6 text-center">
+    <div class="w-full max-w-[280px] mt-4">
+      <div class="grid grid-cols-3 gap-y-3 gap-x-6 text-center">
         <button onclick="pressKey('1')" class="py-3 text-xl font-bold text-[#3D3426] rounded-full active:bg-[#EAE2D2] transition">1</button>
         <button onclick="pressKey('2')" class="py-3 text-xl font-bold text-[#3D3426] rounded-full active:bg-[#EAE2D2] transition">2</button>
         <button onclick="pressKey('3')" class="py-3 text-xl font-bold text-[#3D3426] rounded-full active:bg-[#EAE2D2] transition">3</button>
@@ -60,34 +67,16 @@
     </div>
   </div>
 
-  <!-- [2] 메인 앱 화면 (비밀번호 인증 전에는 hidden) -->
-  <div id="app-screen" class="hidden w-full max-w-md min-h-screen bg-[#F8F6F2] shadow-xl flex flex-col relative overflow-x-hidden">
-    <!-- HEADER -->
-    <header class="sticky top-0 z-30 bg-[#F4EFE6]/95 backdrop-blur-md border-b border-[#E8E1D3] px-5 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-[#6B8E23] flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="piggy-bank" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h1 class="text-base font-extrabold text-[#3D3426] tracking-tight">동지계금</h1>
-          <p class="text-[10px] text-[#8C7B65] font-medium">함께 모으는 행복</p>
-        </div>
-      </div>
-      <!-- 로그아웃(잠금) 버튼 -->
-      <button onclick="lockApp()" class="p-2 rounded-xl text-[#8C7B65] hover:text-[#3D3426] active:scale-95" title="잠금">
-        <i data-lucide="log-out" class="w-4 h-4"></i>
-      </button>
-    </header>
-
+  <!-- [2] 메인 앱 화면 (상단 헤더·로그아웃 제거) -->
+  <div id="app-screen" class="hidden w-full max-w-md min-h-[100dvh] bg-[#F8F6F2] shadow-xl flex flex-col relative overflow-x-hidden">
     <!-- HERO & SUMMARY CARD -->
-    <div class="p-4 pb-2">
+    <div class="p-4 pt-5 pb-2">
       <div class="bg-white rounded-3xl overflow-hidden border border-[#E8E1D3] shadow-sm">
         <div class="h-36 w-full relative overflow-hidden bg-[#FAF7F2]">
-          <!-- 수정한 일러스트 이미지 파일명 -->
           <img src="dongji_banner.png" alt="동지계금 일러스트" class="w-full h-full object-cover object-center opacity-95">
           <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-          <span class="absolute bottom-2.5 left-3.5 bg-[#6B8E23] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
-            <i data-lucide="users" class="w-3 h-3"></i> 동지
+          <span class="absolute bottom-2.5 left-3.5 bg-[#6B8E23] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+            제작 : 최현우
           </span>
         </div>
 
@@ -123,294 +112,3 @@
             </div>
             <div class="bg-[#FAF7F2] rounded-xl px-3 py-2 flex justify-between border border-[#EFEAE0]">
               <span class="text-[#8C7B65]">연간 입금</span>
-              <span id="total-deposit" class="font-bold text-[#2B6CB0]">0</span>
-            </div>
-            <div class="bg-[#FAF7F2] rounded-xl px-3 py-2 flex justify-between border border-[#EFEAE0]">
-              <span class="text-[#8C7B65]">연간 지출</span>
-              <span id="total-expense" class="font-bold text-[#C53030]">0</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 px-4 pb-16 pt-2">
-      <!-- 시트 탭 (최신 연도 자동 선택 및 먼저 표시) -->
-      <div id="sheet-tabs" class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3 pb-1"></div>
-
-      <!-- 로딩 / 에러 -->
-      <div id="loading-state" class="flex flex-col items-center justify-center py-14 bg-white rounded-2xl border border-[#E8E1D3]">
-        <div class="animate-spin rounded-full h-8 w-8 border-2 border-t-[#6B8E23] border-[#E8E1D3] mb-3"></div>
-        <p class="text-xs text-[#8C7B65] font-medium">동지계금 내역을 불러오는 중...</p>
-      </div>
-
-      <div id="error-state" class="hidden flex flex-col items-center justify-center py-12 bg-white rounded-2xl border border-[#E8E1D3] px-6 text-center">
-        <i data-lucide="alert-circle" class="w-9 h-9 text-red-400 mb-2"></i>
-        <p class="text-sm font-semibold text-[#3D3426] mb-1">데이터를 불러오지 못했습니다</p>
-        <p class="text-xs text-[#8C7B65]">페이지를 새로고침하거나 인터넷 연결을 확인해 주세요.</p>
-      </div>
-
-      <!-- 모바일 세로형 월별 카드 리스트 -->
-      <div id="monthly-list" class="hidden space-y-2.5"></div>
-    </main>
-
-    <!-- MEMO POPUP MODAL -->
-    <div id="memo-modal" onclick="if(event.target===this) closeModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 p-6">
-      <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl border border-[#E8E1D3] transform scale-95 transition-transform duration-200">
-        <div class="flex items-center gap-2 mb-3 text-[#6B8E23]">
-          <div class="p-1.5 bg-[#F0F5E6] rounded-lg">
-            <i data-lucide="sticky-note" class="w-4 h-4"></i>
-          </div>
-          <span id="modal-title" class="text-xs font-bold tracking-wider">세부 내역</span>
-        </div>
-        <div id="modal-content" class="bg-[#FAF8F4] rounded-xl p-3.5 border border-[#E8E1D3] mb-4 min-h-[72px] text-xs text-[#3D3426] leading-relaxed space-y-1.5 font-medium"></div>
-        <button onclick="closeModal()" class="w-full py-2.5 bg-[#6B8E23] text-white rounded-xl text-xs font-bold shadow-md hover:bg-[#5A7A1D] transition active:scale-95">
-          닫기
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwQAVSUa9iwTmWto-0djIxuPvtqprX_aGCc4FoTDSbjybUouJ92JRgmEU9-FFWvd2SZ/exec";
-    const CORRECT_PIN = "8456";
-    let enteredPin = "";
-    let allData = {};
-    let currentSheetName = "";
-
-    window.addEventListener("DOMContentLoaded", () => {
-      lucide.createIcons();
-      checkAuth();
-    });
-
-    // 인증 확인
-    function checkAuth() {
-      if (localStorage.getItem("dongji_unlocked") === "true") {
-        unlockSuccess();
-      } else {
-        document.getElementById("lock-screen").classList.remove("hidden");
-        document.getElementById("app-screen").classList.add("hidden");
-        updatePinDots();
-      }
-    }
-
-    // 키패드 입력
-    function pressKey(num) {
-      if (enteredPin.length >= 4) return;
-      enteredPin += num;
-      updatePinDots();
-      document.getElementById("lock-error").classList.add("opacity-0");
-
-      if (enteredPin.length === 4) {
-        setTimeout(() => {
-          if (enteredPin === CORRECT_PIN) {
-            localStorage.setItem("dongji_unlocked", "true");
-            unlockSuccess();
-          } else {
-            document.getElementById("lock-error").classList.remove("opacity-0");
-            enteredPin = "";
-            updatePinDots();
-          }
-        }, 200);
-      }
-    }
-
-    function clearKey() {
-      enteredPin = "";
-      updatePinDots();
-      document.getElementById("lock-error").classList.add("opacity-0");
-    }
-
-    function backspaceKey() {
-      if (enteredPin.length > 0) {
-        enteredPin = enteredPin.slice(0, -1);
-        updatePinDots();
-      }
-      document.getElementById("lock-error").classList.add("opacity-0");
-    }
-
-    function updatePinDots() {
-      const dots = document.querySelectorAll(".dot");
-      dots.forEach((dot, idx) => {
-        if (idx < enteredPin.length) {
-          dot.classList.add("bg-[#6B8E23]", "scale-110");
-          dot.classList.remove("bg-[#D4CBB8]");
-        } else {
-          dot.classList.add("bg-[#D4CBB8]");
-          dot.classList.remove("bg-[#6B8E23]", "scale-110");
-        }
-      });
-    }
-
-    function unlockSuccess() {
-      document.getElementById("lock-screen").classList.add("hidden");
-      document.getElementById("app-screen").classList.remove("hidden");
-      fetchData();
-    }
-
-    function lockApp() {
-      localStorage.removeItem("dongji_unlocked");
-      enteredPin = "";
-      checkAuth();
-    }
-
-    function extractYear(name) {
-      const m = name.match(/\d{4}/);
-      return m ? parseInt(m[0], 10) : 0;
-    }
-
-    async function fetchData() {
-      showState("loading");
-      try {
-        const res = await fetch(API_URL);
-        if (!res.ok) throw new Error("Network error");
-        allData = await res.json();
-
-        const sheetNames = Object.keys(allData).sort((a, b) => extractYear(b) - extractYear(a));
-        if (sheetNames.length === 0) throw new Error("No sheets");
-
-        renderTabs(sheetNames);
-        switchSheet(sheetNames[0]);
-
-        const now = new Date();
-        document.getElementById("update-time").textContent =
-          `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} 조회`;
-
-        showState("data");
-      } catch (e) {
-        console.error(e);
-        showState("error");
-      }
-    }
-
-    function renderTabs(sheetNames) {
-      const container = document.getElementById("sheet-tabs");
-      container.innerHTML = "";
-      sheetNames.forEach((name) => {
-        const btn = document.createElement("button");
-        btn.dataset.sheet = name;
-        btn.textContent = name.replace(" 종합", "");
-        btn.className = "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-white text-[#5C4D38] border-[#E8E1D3]";
-        btn.onclick = () => switchSheet(name);
-        container.appendChild(btn);
-      });
-    }
-
-    function getVal(row, idx) {
-      if (!row || !row[idx]) return "";
-      const cell = row[idx];
-      return (typeof cell === "object" ? cell.value : cell) || "";
-    }
-
-    function switchSheet(name) {
-      currentSheetName = name;
-      document.querySelectorAll("#sheet-tabs button").forEach((btn) => {
-        const active = btn.dataset.sheet === name;
-        btn.className = active
-          ? "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-[#6B8E23] text-white border-[#6B8E23] shadow-sm"
-          : "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-white text-[#5C4D38] border-[#E8E1D3]";
-      });
-
-      const rows = allData[name] || [];
-      const monthlyRows = [];
-      const summary = {};
-
-      for (let i = 1; i < rows.length; i++) {
-        const first = String(getVal(rows[i], 0)).trim();
-        if (!first || first === "항목") continue;
-        if (first.endsWith("월")) {
-          monthlyRows.push(rows[i]);
-        } else {
-          summary[first] = String(getVal(rows[i], 1)).trim() || "0";
-        }
-      }
-
-      document.getElementById("summary-title").textContent = `${name.replace(" 종합", "")}년 소비 가능 금액`;
-      document.getElementById("available-balance").textContent = summary["소비 가능 금액"] || "0";
-      document.getElementById("final-balance").textContent = `${summary["최종 잔액"] || "0"}원`;
-      document.getElementById("carry-over").textContent = summary["이월잔액"] || "0";
-      document.getElementById("total-saving").textContent = summary["연간 적금 합계"] || "0";
-      document.getElementById("total-deposit").textContent = summary["연간 입금(이자 등)"] || "0";
-      document.getElementById("total-expense").textContent = summary["연간 지출 합계"] || "0";
-
-      const listEl = document.getElementById("monthly-list");
-      listEl.innerHTML = "";
-
-      monthlyRows.forEach((row) => {
-        const month = getVal(row, 0);
-        const hw = getVal(row, 1) || "-";
-        const jw = getVal(row, 2) || "-";
-        const deposit = getVal(row, 3);
-        const expense = getVal(row, 4);
-        const balance = getVal(row, 5) || "-";
-        const memo = String(getVal(row, 6)).trim();
-
-        const card = document.createElement("div");
-        card.className = `bg-white rounded-2xl p-3.5 border ${memo ? "border-[#D9CEBC] cursor-pointer active:scale-[0.99]" : "border-[#EFEAE0]"} shadow-xs transition`;
-        if (memo) {
-          card.onclick = () => openModal(`${name.replace(" 종합", "")}년 ${month} 세부 내역`, memo);
-        }
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-[#F5F1E9] text-[#3D3426] text-xs font-extrabold">${month}</span>
-              ${memo ? `<span class="text-[10px] font-bold text-[#C06C4A] bg-[#FDF1EC] px-2 py-0.5 rounded-full">내역 보기</span>` : ""}
-            </div>
-            <div class="text-right">
-              <span class="text-[10px] text-[#8C7B65] mr-1">잔액</span>
-              <span class="text-sm font-extrabold text-[#2C2418]">${balance}원</span>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
-            <div class="flex justify-between bg-[#FAF8F4] rounded-lg px-2.5 py-1.5">
-              <span class="text-[#8C7B65]">최현우</span>
-              <span class="font-semibold text-[#3D3426]">${hw}</span>
-            </div>
-            <div class="flex justify-between bg-[#FAF8F4] rounded-lg px-2.5 py-1.5">
-              <span class="text-[#8C7B65]">최지완</span>
-              <span class="font-semibold text-[#3D3426]">${jw}</span>
-            </div>
-            ${deposit ? `<div class="flex justify-between bg-[#F0F6FC] rounded-lg px-2.5 py-1.5">
-              <span class="text-[#2B6CB0] font-medium">입금</span>
-              <span class="font-bold text-[#2B6CB0]">+${deposit}</span>
-            </div>` : ""}
-            ${expense ? `<div class="flex justify-between bg-[#FDF2F2] rounded-lg px-2.5 py-1.5">
-              <span class="text-[#C53030] font-medium">지출</span>
-              <span class="font-bold text-[#C53030]">-${expense}</span>
-            </div>` : ""}
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
-
-    function showState(state) {
-      document.getElementById("loading-state").classList.toggle("hidden", state !== "loading");
-      document.getElementById("error-state").classList.toggle("hidden", state !== "error");
-      document.getElementById("monthly-list").classList.toggle("hidden", state !== "data");
-    }
-
-    function openModal(title, memoText) {
-      document.getElementById("modal-title").textContent = title;
-      const content = document.getElementById("modal-content");
-      content.innerHTML = "";
-      memoText.split("/").map(s => s.trim()).filter(Boolean).forEach(line => {
-        const p = document.createElement("p");
-        p.textContent = "• " + line;
-        content.appendChild(p);
-      });
-      const modal = document.getElementById("memo-modal");
-      modal.classList.remove("opacity-0", "pointer-events-none");
-      modal.querySelector("div").classList.replace("scale-95", "scale-100");
-    }
-
-    function closeModal() {
-      const modal = document.getElementById("memo-modal");
-      modal.classList.add("opacity-0", "pointer-events-none");
-      modal.querySelector("div").classList.replace("scale-100", "scale-95");
-    }
-  </script>
-</body>
-</html>
