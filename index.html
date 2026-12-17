@@ -3,148 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>동지계금 - 네 명의 동지</title>
-  
-  <!-- Tailwind CSS & Lucide Icons -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>동지계금</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
   <style>
     body {
       font-family: 'Pretendard', sans-serif;
       -webkit-tap-highlight-color: transparent;
       background-color: #F8F6F2;
     }
-    /* 스크롤바 숨김 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    
-    /* 메모가 있는 셀 강조 애니메이션 */
-    .has-note::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 6px;
-      height: 6px;
-      background-color: #E29578;
-      border-radius: 50%;
-    }
   </style>
 </head>
 <body class="flex justify-center items-start min-h-screen">
 
-  <!-- 모바일 뷰포트 컨테이너 -->
   <div class="w-full max-w-md min-h-screen bg-[#F8F6F2] shadow-xl flex flex-col relative overflow-x-hidden">
-    
-    <!-- HEADER -->
-    <header class="sticky top-0 z-30 bg-[#F4EFE6]/95 backdrop-blur-md border-b border-[#E8E1D3] px-5 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-xl bg-[#6B8E23] flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="piggy-bank" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h1 class="text-lg font-extrabold text-[#3D3426] tracking-tight">동지계금</h1>
-          <p class="text-[10px] text-[#8C7B65] font-medium">네 명의 동지가 함께 모으는 행복</p>
-        </div>
+    <!-- HEADER (새로고침 버튼 제거) -->
+    <header class="sticky top-0 z-30 bg-[#F4EFE6]/95 backdrop-blur-md border-b border-[#E8E1D3] px-5 py-3.5 flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-[#6B8E23] flex items-center justify-center text-white shadow-sm">
+        <i data-lucide="piggy-bank" class="w-5 h-5"></i>
       </div>
-      <button onclick="fetchData()" class="p-2 rounded-xl bg-white/80 hover:bg-white border border-[#E8E1D3] text-[#5C4D38] transition active:scale-95">
-        <i data-lucide="rotate-cw" class="w-4 h-4"></i>
-      </button>
+      <div>
+        <h1 class="text-base font-extrabold text-[#3D3426] tracking-tight">동지계금</h1>
+        <p class="text-[10px] text-[#8C7B65] font-medium">함께 모으는 행복</p>
+      </div>
     </header>
 
-    <!-- HERO CARD (대표 이미지 & 소개) -->
-    <div class="p-4">
-      <div class="bg-white rounded-3xl overflow-hidden border border-[#E8E1D3] shadow-sm relative">
-        <div class="h-44 w-full relative overflow-hidden bg-[#FAF7F2]">
-          <!-- 생성한 동지계금 대표 일러스트 삽입 -->
-          <img src="hero.jpg" alt="동지계금 일러스트" class="w-full h-full object-cover object-top opacity-95">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 bg-[#6B8E23] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
-            <i data-lucide="users" class="w-3 h-3"></i> 4인 동지 (나 · 동생 · 와이프 · 제수씨)
+    <!-- HERO & SUMMARY CARD -->
+    <div class="p-4 pb-2">
+      <div class="bg-white rounded-3xl overflow-hidden border border-[#E8E1D3] shadow-sm">
+        <div class="h-36 w-full relative overflow-hidden bg-[#FAF7F2]">
+          <img src="efe0f748-db21-54c4-8be0-d5a739f0ac86.jpg" alt="동지계금 일러스트" class="w-full h-full object-cover object-top opacity-95">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+          <span class="absolute bottom-2.5 left-3.5 bg-[#6B8E23] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <i data-lucide="users" class="w-3 h-3"></i> 동지
           </span>
         </div>
+
         <div class="p-4 bg-gradient-to-b from-white to-[#FDFBF7]">
           <div class="flex justify-between items-center mb-1">
-            <span class="text-xs font-semibold text-[#8C7B65]">누적 정산 현황</span>
+            <span class="text-xs font-bold text-[#4F6B19]" id="summary-title">소비 가능 금액</span>
             <span class="text-[11px] text-[#A6957E] flex items-center gap-1">
               <i data-lucide="clock" class="w-3 h-3"></i> <span id="update-time">불러오는 중...</span>
             </span>
           </div>
-          <div class="flex items-baseline gap-1">
-            <span id="total-balance" class="text-2xl font-black text-[#2C2418]">0</span>
-            <span class="text-sm font-bold text-[#5C4D38]">원</span>
+
+          <!-- 소비 가능 금액 (메인 강조) -->
+          <div class="flex items-baseline gap-1 mb-1">
+            <span id="available-balance" class="text-3xl font-black text-[#4F6B19] tracking-tight">0</span>
+            <span class="text-sm font-bold text-[#4F6B19]">원</span>
+          </div>
+
+          <!-- 현재 잔액 (하단 보조 표시) -->
+          <div class="flex items-center gap-1.5 mb-3.5">
+            <span class="text-[11px] font-medium text-[#8C7B65]">현재 잔액</span>
+            <span id="final-balance" class="text-xs font-bold text-[#3D3426]">0원</span>
+          </div>
+
+          <!-- 세부 요약 그리드 -->
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-[#FAF7F2] rounded-xl px-3 py-2 flex justify-between border border-[#EFEAE0]">
+              <span class="text-[#8C7B65]">이월잔액</span>
+              <span id="carry-over" class="font-bold text-[#3D3426]">0</span>
+            </div>
+            <div class="bg-[#FAF7F2] rounded-xl px-3 py-2 flex justify-between border border-[#EFEAE0]">
+              <span class="text-[#8C7B65]">연간 적금</span>
+              <span id="total-saving" class="font-bold text-[#3D3426]">0</span>
+            </div>
+            <div class="bg-[#FAF7F2] rounded-xl px-3 py-2 flex justify-between border border-[#EFEAE0]">
+              <span class="text-[#8C7B65]">연간 입금</span>
+              <span id="total-deposit" class="font-bold text-[#2B6CB0]">0</span>
+            </div>
+            <div class="bg-[#FAF7F2] rounded-xl px-3 py-2 flex justify-between border border-[#EFEAE0]">
+              <span class="text-[#8C7B65]">연간 지출</span>
+              <span id="total-expense" class="font-bold text-[#C53030]">0</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 px-4 pb-24">
-      
-      <!-- 시트 선택 (최신 시트 우선 + 상단 탭 & 드롭다운) -->
-      <div class="flex items-center gap-2 mb-3">
-        <div id="sheet-tabs" class="flex-1 flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <!-- 동적 탭 삽입 영역 -->
-        </div>
-        <div id="sheet-select-wrapper" class="hidden shrink-0 pb-1">
-          <select id="sheet-select" aria-label="시트 선택" onchange="switchSheet(this.value)" class="bg-white border border-[#E8E1D3] text-[#5C4D38] text-xs font-bold rounded-full px-2.5 py-1.5 shadow-sm focus:outline-none focus:border-[#6B8E23]">
-            <!-- 동적 옵션 삽입 영역 -->
-          </select>
-        </div>
-      </div>
+    <main class="flex-1 px-4 pb-16 pt-2">
+      <!-- 시트 탭 (최신 연도 자동 선택 및 먼저 표시) -->
+      <div id="sheet-tabs" class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3 pb-1"></div>
 
-      <!-- 로딩 / 에러 / 데이터 테이블 -->
-      <div id="loading-state" class="flex flex-col items-center justify-center py-16 bg-white rounded-2xl border border-[#E8E1D3]">
-        <div class="animate-spin rounded-full h-8 w-8 border-3 border-t-[#6B8E23] border-[#E8E1D3] mb-3"></div>
-        <p class="text-sm text-[#8C7B65] font-medium">동지계금 내역을 불러오는 중...</p>
+      <!-- 로딩 / 에러 -->
+      <div id="loading-state" class="flex flex-col items-center justify-center py-14 bg-white rounded-2xl border border-[#E8E1D3]">
+        <div class="animate-spin rounded-full h-8 w-8 border-2 border-t-[#6B8E23] border-[#E8E1D3] mb-3"></div>
+        <p class="text-xs text-[#8C7B65] font-medium">동지계금 내역을 불러오는 중...</p>
       </div>
 
       <div id="error-state" class="hidden flex flex-col items-center justify-center py-12 bg-white rounded-2xl border border-[#E8E1D3] px-6 text-center">
-        <i data-lucide="alert-circle" class="w-10 h-10 text-red-400 mb-2"></i>
+        <i data-lucide="alert-circle" class="w-9 h-9 text-red-400 mb-2"></i>
         <p class="text-sm font-semibold text-[#3D3426] mb-1">데이터를 불러오지 못했습니다</p>
-        <p class="text-xs text-[#8C7B65] mb-4">구글 시트 배포 상태나 인터넷 연결을 확인해 주세요.</p>
-        <button onclick="fetchData()" class="px-4 py-2 bg-[#6B8E23] text-white rounded-xl text-xs font-semibold shadow-sm">다시 시도</button>
+        <p class="text-xs text-[#8C7B65]">페이지를 새로고침하거나 인터넷 연결을 확인해 주세요.</p>
       </div>
 
-      <!-- 데이터 테이블 컨테이너 -->
-      <div id="data-container" class="hidden bg-white rounded-2xl border border-[#E8E1D3] shadow-sm overflow-hidden">
-        <div class="overflow-x-auto no-scrollbar">
-          <table class="w-full text-left border-collapse min-w-[320px]">
-            <thead id="table-head" class="bg-[#F5F1E9] border-b border-[#E8E1D3] text-xs font-bold text-[#5C4D38] sticky top-0">
-              <!-- 헤더 자동 생성 -->
-            </thead>
-            <tbody id="table-body" class="divide-y divide-[#F2EDE2] text-xs text-[#4A3E2E]">
-              <!-- 데이터 행 자동 생성 -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <p class="text-center text-[11px] text-[#A6957E] mt-4 flex items-center justify-center gap-1">
-        <i data-lucide="info" class="w-3.5 h-3.5"></i> 셀을 터치하면 작성된 메모(날짜/내역)를 볼 수 있습니다.
-      </p>
+      <!-- 모바일 세로형 월별 카드 리스트 -->
+      <div id="monthly-list" class="hidden space-y-2.5"></div>
     </main>
 
     <!-- MEMO POPUP MODAL -->
-    <div id="memo-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 p-6">
+    <div id="memo-modal" onclick="if(event.target===this) closeModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 p-6">
       <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl border border-[#E8E1D3] transform scale-95 transition-transform duration-200">
         <div class="flex items-center gap-2 mb-3 text-[#6B8E23]">
           <div class="p-1.5 bg-[#F0F5E6] rounded-lg">
             <i data-lucide="sticky-note" class="w-4 h-4"></i>
           </div>
-          <span class="text-xs font-bold tracking-wider">셀 메모 확인</span>
+          <span id="modal-title" class="text-xs font-bold tracking-wider">세부 내역</span>
         </div>
-        <div class="bg-[#FAF8F4] rounded-xl p-3.5 border border-[#E8E1D3] mb-4 min-h-[80px]">
-          <p id="modal-content" class="text-xs text-[#3D3426] leading-relaxed whitespace-pre-wrap font-medium"></p>
-        </div>
+        <div id="modal-content" class="bg-[#FAF8F4] rounded-xl p-3.5 border border-[#E8E1D3] mb-4 min-h-[72px] text-xs text-[#3D3426] leading-relaxed space-y-1.5 font-medium"></div>
         <button onclick="closeModal()" class="w-full py-2.5 bg-[#6B8E23] text-white rounded-xl text-xs font-bold shadow-md hover:bg-[#5A7A1D] transition active:scale-95">
           닫기
         </button>
       </div>
     </div>
-
   </div>
 
   <script>
@@ -152,240 +129,166 @@
     let allData = {};
     let currentSheetName = "";
 
-    // 앱 시작 시 데이터 로드
     window.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       fetchData();
     });
 
+    function extractYear(name) {
+      const m = name.match(/\d{4}/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
     async function fetchData() {
-      showState('loading');
+      showState("loading");
       try {
         const res = await fetch(API_URL);
-        if (!res.ok) throw new Error("Network response not ok");
+        if (!res.ok) throw new Error("Network error");
         allData = await res.json();
-        
-        const rawSheetNames = Object.keys(allData);
-        if (rawSheetNames.length === 0) throw new Error("No sheets found");
 
-        // 가장 최신 시트(가장 큰 연도 우선, 연도가 없으면 배열의 마지막 시트)가 맨 앞에 오도록 정렬
-        const sortedSheetNames = sortSheetsByLatest(rawSheetNames);
+        const sheetNames = Object.keys(allData).sort((a, b) => extractYear(b) - extractYear(a));
+        if (sheetNames.length === 0) throw new Error("No sheets");
 
-        renderTabs(sortedSheetNames);
-        switchSheet(sortedSheetNames[0]);
-        
-        // 업데이트 시간 표시
+        renderTabs(sheetNames);
+        switchSheet(sheetNames[0]);
+
         const now = new Date();
-        document.getElementById("update-time").textContent = `${now.getMonth()+1}/${now.getDate()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} 조회`;
-        
-        showState('data');
-      } catch (err) {
-        console.error(err);
-        showState('error');
+        document.getElementById("update-time").textContent =
+          `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} 조회`;
+
+        showState("data");
+      } catch (e) {
+        console.error(e);
+        showState("error");
       }
-    }
-
-    function extractSheetYear(name) {
-      // 4자리 연도 우선 탐색 (예: 2026 종합, 2027년)
-      const fullYearMatch = name.match(/(?:^|[^\d])(19\d{2}|20\d{2})(?:[^\d]|$)/);
-      if (fullYearMatch) return parseInt(fullYearMatch[1], 10);
-
-      // 2자리 연도 탐색 (예: 25`지출내역, 24년)
-      const shortYearMatch = name.match(/(?:^|[^\d])(\d{2})(?:[^\d]|$)/);
-      if (shortYearMatch) return 2000 + parseInt(shortYearMatch[1], 10);
-
-      return null;
-    }
-
-    function getSheetPriorityInYear(name) {
-      // 같은 연도 내에서는 종합 시트를 지출내역보다 우선 표시
-      if (name.includes("종합")) return 0;
-      if (name.includes("지출") || name.includes("내역")) return 2;
-      return 1;
-    }
-
-    function sortSheetsByLatest(sheetNames) {
-      const indexed = sheetNames.map((name, idx) => ({
-        name,
-        idx,
-        year: extractSheetYear(name),
-        priority: getSheetPriorityInYear(name)
-      }));
-
-      const hasAnyYear = indexed.some(item => item.year !== null);
-
-      // 연도 정보가 전혀 없으면 배열의 마지막 시트가 기본 표시되도록 역순 정렬
-      if (!hasAnyYear) {
-        return [...sheetNames].reverse();
-      }
-
-      return indexed
-        .sort((a, b) => {
-          if (a.year !== null && b.year === null) return -1;
-          if (a.year === null && b.year !== null) return 1;
-          if (a.year !== b.year) return b.year - a.year;
-          if (a.priority !== b.priority) return a.priority - b.priority;
-          return b.idx - a.idx;
-        })
-        .map(item => item.name);
     }
 
     function renderTabs(sheetNames) {
       const container = document.getElementById("sheet-tabs");
-      const selectWrapper = document.getElementById("sheet-select-wrapper");
-      const select = document.getElementById("sheet-select");
-
       container.innerHTML = "";
-      select.innerHTML = "";
-
-      sheetNames.forEach((name, idx) => {
+      sheetNames.forEach((name) => {
         const btn = document.createElement("button");
         btn.dataset.sheet = name;
-        btn.className = `px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border ${
-          idx === 0 
-            ? "bg-[#6B8E23] text-white border-[#6B8E23] shadow-sm" 
-            : "bg-white text-[#5C4D38] border-[#E8E1D3]"
-        }`;
-        btn.textContent = name;
+        btn.textContent = name.replace(" 종합", "");
+        btn.className = "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-white text-[#5C4D38] border-[#E8E1D3]";
         btn.onclick = () => switchSheet(name);
         container.appendChild(btn);
-
-        const option = document.createElement("option");
-        option.value = name;
-        option.textContent = name;
-        select.appendChild(option);
       });
+    }
 
-      if (sheetNames.length > 1) {
-        selectWrapper.classList.remove("hidden");
-      } else {
-        selectWrapper.classList.add("hidden");
-      }
+    function getVal(row, idx) {
+      if (!row || !row[idx]) return "";
+      const cell = row[idx];
+      return (typeof cell === "object" ? cell.value : cell) || "";
     }
 
     function switchSheet(name) {
       currentSheetName = name;
-      
-      // 탭 활성화 스타일 변경 및 선택 탭 스크롤 이동
-      let activeBtn = null;
-      document.querySelectorAll("#sheet-tabs button").forEach(btn => {
-        if (btn.dataset.sheet === name) {
-          btn.className = "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-[#6B8E23] text-white border-[#6B8E23] shadow-sm";
-          activeBtn = btn;
+      document.querySelectorAll("#sheet-tabs button").forEach((btn) => {
+        const active = btn.dataset.sheet === name;
+        btn.className = active
+          ? "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-[#6B8E23] text-white border-[#6B8E23] shadow-sm"
+          : "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-white text-[#5C4D38] border-[#E8E1D3]";
+      });
+
+      const rows = allData[name] || [];
+      const monthlyRows = [];
+      const summary = {};
+
+      for (let i = 1; i < rows.length; i++) {
+        const first = String(getVal(rows[i], 0)).trim();
+        if (!first || first === "항목") continue;
+        if (first.endsWith("월")) {
+          monthlyRows.push(rows[i]);
         } else {
-          btn.className = "px-4 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap border bg-white text-[#5C4D38] border-[#E8E1D3]";
-        }
-      });
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-
-      // 드롭다운 선택 상태 동기화
-      const select = document.getElementById("sheet-select");
-      if (select && select.value !== name) {
-        select.value = name;
-      }
-
-      const rows = allData[name];
-      if (!rows || rows.length === 0) return;
-
-      const headerRow = rows[0];
-      const dataRows = rows.slice(1);
-
-      // 헤더 렌더링
-      const thead = document.getElementById("table-head");
-      thead.innerHTML = "";
-      const trHead = document.createElement("tr");
-      headerRow.forEach(col => {
-        const th = document.createElement("th");
-        th.className = "px-3.5 py-3 font-bold text-[#4A3E2E] whitespace-nowrap";
-        th.textContent = col.value || "";
-        trHead.appendChild(th);
-      });
-      thead.appendChild(trHead);
-
-      // 데이터 행 렌더링
-      const tbody = document.getElementById("table-body");
-      tbody.innerHTML = "";
-
-      dataRows.forEach((row, rIdx) => {
-        const tr = document.createElement("tr");
-        tr.className = "hover:bg-[#FAF7F2] transition active:bg-[#F2EDE2]";
-
-        row.forEach((cell, cIdx) => {
-          const td = document.createElement("td");
-          td.className = `px-3.5 py-3 relative border-b border-[#F2EDE2] font-medium whitespace-nowrap ${cell.note ? 'has-note cursor-pointer bg-[#FBF9F4]' : ''}`;
-          
-          td.textContent = cell.value || "-";
-          
-          if (cell.note) {
-            td.onclick = () => openModal(cell.note);
-          }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-
-      updateTotalBalance(rows);
-    }
-
-    function updateTotalBalance(rows) {
-      if (rows.length <= 1) {
-        document.getElementById("total-balance").textContent = "0";
-        return;
-      }
-      
-      const headers = rows[0].map(h => h.value.trim());
-      const balanceIdx = headers.findIndex(h => h.includes("잔액") || h.includes("누적") || h.includes("합계"));
-      
-      let balanceStr = "0";
-      if (balanceIdx !== -1) {
-        // 마지막 행부터 거꾸로 올라가며 유효한 잔액 찾기
-        for (let i = rows.length - 1; i >= 1; i--) {
-          const val = rows[i][balanceIdx].value;
-          if (val && val.trim() !== "" && val !== "-") {
-            balanceStr = val;
-            break;
-          }
-        }
-      } else {
-        // 잔액 열이 없을 경우 마지막 열의 마지막 값 시도
-        for (let i = rows.length - 1; i >= 1; i--) {
-          const lastCell = rows[i][rows[i].length - 1].value;
-          if (lastCell && lastCell.trim() !== "" && lastCell !== "-") {
-            balanceStr = lastCell;
-            break;
-          }
+          summary[first] = String(getVal(rows[i], 1)).trim() || "0";
         }
       }
-      document.getElementById("total-balance").textContent = balanceStr;
+
+      document.getElementById("summary-title").textContent = `${name.replace(" 종합", "")}년 소비 가능 금액`;
+      document.getElementById("available-balance").textContent = summary["소비 가능 금액"] || "0";
+      document.getElementById("final-balance").textContent = `${summary["최종 잔액"] || "0"}원`;
+      document.getElementById("carry-over").textContent = summary["이월잔액"] || "0";
+      document.getElementById("total-saving").textContent = summary["연간 적금 합계"] || "0";
+      document.getElementById("total-deposit").textContent = summary["연간 입금(이자 등)"] || "0";
+      document.getElementById("total-expense").textContent = summary["연간 지출 합계"] || "0";
+
+      const listEl = document.getElementById("monthly-list");
+      listEl.innerHTML = "";
+
+      monthlyRows.forEach((row) => {
+        const month = getVal(row, 0);
+        const hw = getVal(row, 1) || "-";
+        const jw = getVal(row, 2) || "-";
+        const deposit = getVal(row, 3);
+        const expense = getVal(row, 4);
+        const balance = getVal(row, 5) || "-";
+        const memo = String(getVal(row, 6)).trim();
+
+        const card = document.createElement("div");
+        card.className = `bg-white rounded-2xl p-3.5 border ${memo ? "border-[#D9CEBC] cursor-pointer active:scale-[0.99]" : "border-[#EFEAE0]"} shadow-xs transition`;
+        if (memo) {
+          card.onclick = () => openModal(`${name.replace(" 종합", "")}년 ${month} 세부 내역`, memo);
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#F5F1E9] text-[#3D3426] text-xs font-extrabold">${month}</span>
+              ${memo ? `<span class="text-[10px] font-bold text-[#C06C4A] bg-[#FDF1EC] px-2 py-0.5 rounded-full">내역 보기</span>` : ""}
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-[#8C7B65] mr-1">잔액</span>
+              <span class="text-sm font-extrabold text-[#2C2418]">${balance}원</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <div class="flex justify-between bg-[#FAF8F4] rounded-lg px-2.5 py-1.5">
+              <span class="text-[#8C7B65]">최현우</span>
+              <span class="font-semibold text-[#3D3426]">${hw}</span>
+            </div>
+            <div class="flex justify-between bg-[#FAF8F4] rounded-lg px-2.5 py-1.5">
+              <span class="text-[#8C7B65]">최지완</span>
+              <span class="font-semibold text-[#3D3426]">${jw}</span>
+            </div>
+            ${deposit ? `<div class="flex justify-between bg-[#F0F6FC] rounded-lg px-2.5 py-1.5">
+              <span class="text-[#2B6CB0] font-medium">입금</span>
+              <span class="font-bold text-[#2B6CB0]">+${deposit}</span>
+            </div>` : ""}
+            ${expense ? `<div class="flex justify-between bg-[#FDF2F2] rounded-lg px-2.5 py-1.5">
+              <span class="text-[#C53030] font-medium">지출</span>
+              <span class="font-bold text-[#C53030]">-${expense}</span>
+            </div>` : ""}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
     }
 
     function showState(state) {
-      document.getElementById("loading-state").classList.add("hidden");
-      document.getElementById("error-state").classList.add("hidden");
-      document.getElementById("data-container").classList.add("hidden");
-
-      if (state === 'loading') document.getElementById("loading-state").classList.remove("hidden");
-      if (state === 'error') document.getElementById("error-state").classList.remove("hidden");
-      if (state === 'data') document.getElementById("data-container").classList.remove("hidden");
+      document.getElementById("loading-state").classList.toggle("hidden", state !== "loading");
+      document.getElementById("error-state").classList.toggle("hidden", state !== "error");
+      document.getElementById("monthly-list").classList.toggle("hidden", state !== "data");
     }
 
-    // 모달 제어
-    function openModal(noteText) {
-      const modal = document.getElementById("memo-modal");
+    function openModal(title, memoText) {
+      document.getElementById("modal-title").textContent = title;
       const content = document.getElementById("modal-content");
-      content.textContent = noteText;
+      content.innerHTML = "";
+      memoText.split("/").map(s => s.trim()).filter(Boolean).forEach(line => {
+        const p = document.createElement("p");
+        p.textContent = "• " + line;
+        content.appendChild(p);
+      });
+      const modal = document.getElementById("memo-modal");
       modal.classList.remove("opacity-0", "pointer-events-none");
-      modal.querySelector("div").classList.remove("scale-95");
-      modal.querySelector("div").classList.add("scale-100");
+      modal.querySelector("div").classList.replace("scale-95", "scale-100");
     }
 
     function closeModal() {
       const modal = document.getElementById("memo-modal");
       modal.classList.add("opacity-0", "pointer-events-none");
-      modal.querySelector("div").classList.remove("scale-100");
-      modal.querySelector("div").classList.add("scale-95");
+      modal.querySelector("div").classList.replace("scale-100", "scale-95");
     }
   </script>
 </body>
